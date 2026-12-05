@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Gradlebychatgpt"
+rootProject.name = "SkylineRush"
 include(":app")
