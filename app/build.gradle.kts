@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "com.skyforge.skylinerush"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.skyforge.skylinerush"
