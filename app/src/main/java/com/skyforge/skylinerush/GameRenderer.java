@@ -138,7 +138,7 @@ public final class GameRenderer implements GLSurfaceView.Renderer {
 
         GLES20.glUseProgram(program);
         drawWorld();
-        if (mode == RUNNING || mode == PAUSED || mode == GAME_OVER) {
+        if (mode == MENU || mode == RUNNING || mode == PAUSED || mode == GAME_OVER) {
             drawRunner();
         }
     }
