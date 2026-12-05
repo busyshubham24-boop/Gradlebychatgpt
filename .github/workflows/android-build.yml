@@ -59,13 +59,16 @@ jobs:
           android = "{http://schemas.android.com/apk/res/android}"
           app = root.find("application")
           assert app is not None, "Missing application element"
-          activity = app.find("activity")
-          assert activity is not None, "Missing launcher activity"
-          assert activity.get(android + "exported") == "true", "Launcher activity must be exported"
-          actions = {node.get(android + "name") for node in activity.findall("./intent-filter/action")}
-          categories = {node.get(android + "name") for node in activity.findall("./intent-filter/category")}
-          assert "android.intent.action.MAIN" in actions, "Missing MAIN action"
-          assert "android.intent.category.LAUNCHER" in categories, "Missing LAUNCHER category"
+          activities = app.findall("activity")
+          launcher = None
+          for activity in activities:
+              actions = {node.get(android + "name") for node in activity.findall("./intent-filter/action")}
+              categories = {node.get(android + "name") for node in activity.findall("./intent-filter/category")}
+              if "android.intent.action.MAIN" in actions and "android.intent.category.LAUNCHER" in categories:
+                  launcher = activity
+                  break
+          assert launcher is not None, "Missing launcher activity"
+          assert launcher.get(android + "exported") == "true", "Launcher activity must be exported"
           print("Android manifest structure and launcher intent are valid.")
           PY
 
