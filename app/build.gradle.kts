@@ -10,12 +10,18 @@ android {
         applicationId = "com.skyforge.skylinerush"
         minSdk = 23
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    implementation("com.google.android.filament:filament-android:1.81.1")
+    implementation("com.google.android.filament:gltfio-android:1.81.1")
+    implementation("com.google.android.filament:filament-utils-android:1.81.1")
 }
