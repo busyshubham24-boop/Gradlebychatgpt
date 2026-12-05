@@ -1,19 +1,26 @@
 # Gradlebychatgpt
 
-A minimal native Android starter app built with Java and Gradle.
+A minimal native Android starter app built with Java and the Android Gradle Plugin.
 
-## Build an APK
+## Build and verify APKs
 
 Every push to `main` starts the GitHub Actions workflow in `.github/workflows/android-build.yml`.
 
-You can also start it manually from the repository's **Actions** tab using **Android debug APK**.
+The workflow runs three independent clean builds on fresh GitHub-hosted runners. Each pass:
+- Installs JDK 17, Android SDK platform 36, and Build Tools 36.0.0.
+- Uses Gradle 9.6.0 with Android Gradle Plugin 9.5.3.
+- Runs the debug APK build, the unit-test task, and Android lint.
+- Validates the manifest, APK ZIP structure, package ID, and APK signature.
+- Uploads a separate `app-debug-apk-pass-N` artifact.
 
-When the workflow succeeds, open its run and download the **app-debug-apk** artifact. The APK is at `app/build/outputs/apk/debug/app-debug.apk`.
+You can also start it manually from the repository's **Actions** tab using **Android Build Verification**.
 
 ## Local build
 
-Requirements: JDK 17, Android SDK (platform 35), and Gradle 8.9.
+Requirements: JDK 17, Android SDK platform 36, Build Tools 36.0.0, and Gradle 9.6.0.
 
 ```bash
-gradle :app:assembleDebug
+gradle --no-daemon :app:assembleDebug
 ```
+
+The generated debug APK is `app/build/outputs/apk/debug/app-debug.apk`.
