@@ -14,6 +14,7 @@ import android.view.WindowManager;
 import com.google.android.filament.Engine;
 import com.google.android.filament.android.UiHelper;
 import com.google.android.filament.utils.ModelViewer;
+import com.google.android.filament.utils.Manipulator;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -56,13 +57,17 @@ public final class FilamentModelPreviewActivity extends Activity
                     surfaceView,
                     Engine.create(),
                     new UiHelper(UiHelper.ContextErrorPolicy.DONT_CHECK),
-                    null);
+                    new Manipulator.Builder()
+                            .targetPosition(0f, 0f, -4f)
+                            .viewport(1, 1)
+                            .build(Manipulator.Mode.ORBIT));
+            surfaceView.setOnTouchListener(modelViewer);
             byte[] model = readAsset("models/runner.glb");
             if (model == null) {
                 status.setText("TRIPO MODEL NOT INSTALLED YET\n\nGenerate runner.glb with the Tripo Assets workflow, then rebuild the APK.");
             } else {
                 modelViewer.loadModelGlb(ByteBuffer.wrap(model));
-                modelViewer.transformToUnitCube();
+                modelViewer.resetToDefaultState();
                 status.setVisibility(TextView.GONE);
             }
         } catch (Exception exception) {
