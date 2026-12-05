@@ -82,7 +82,7 @@ jobs:
           APK="app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           unzip -t "$APK"
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "package: name='com.example.gradlebychatgpt'"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "package: name='com.skyforge.skylinerush'"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
           sha256sum "$APK"
           ls -lh "$APK"
@@ -91,7 +91,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v6
         with:
-          name: app-debug-apk-pass-${{ matrix.pass }}
+          name: skyline-rush-debug-apk-pass-${{ matrix.pass }}
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
