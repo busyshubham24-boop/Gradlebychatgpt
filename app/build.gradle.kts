@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.gradlebychatgpt"
+    namespace = "com.skyforge.skylinerush"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.gradlebychatgpt"
+        applicationId = "com.skyforge.skylinerush"
         minSdk = 23
         targetSdk = 36
         versionCode = 1
