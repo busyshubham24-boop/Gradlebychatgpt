@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "com.skyforge.skylinerush"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.skyforge.skylinerush"
@@ -21,7 +21,7 @@ android {
 }
 
 dependencies {
-    implementation("com.google.android.filament:filament-android:1.81.1")
-    implementation("com.google.android.filament:gltfio-android:1.81.1")
-    implementation("com.google.android.filament:filament-utils-android:1.81.1")
+    implementation("com.google.android.filament:filament-android:1.75.0")
+    implementation("com.google.android.filament:gltfio-android:1.75.0")
+    implementation("com.google.android.filament:filament-utils-android:1.75.0")
 }
