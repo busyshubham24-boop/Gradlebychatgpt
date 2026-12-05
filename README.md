@@ -1,47 +1,48 @@
 # SKYLINE RUSH
 
-**SKYLINE RUSH** is an original portrait 3D endless runner built in native Android Java with OpenGL ES 2.0. It takes place on elevated skybridges above a futuristic rooftop city.
+An original portrait 3D endless runner. Its gameplay prototype is being upgraded with a Filament + glTF asset pipeline for high-detail cartoon Tripo assets.
 
-## Game features
+## Current features
+- Three-lane running with swipe lane changes, jump and slide controls.
+- Procedural rooftop course, hazards, energy pickups and increasing speed.
+- Local best-score persistence, pause/retry and portrait HUD.
+- Filament GLB preview screen reachable from the title menu.
+- Tripo asset-generation workflow for a streetwear parkour runner and environment.
+- No Tripo API key is stored in the app or repository.
 
-- Three-lane endless running with swipe lane changes.
-- Jump and slide actions with animated character poses.
-- Procedurally arranged block, jump-barrier and overhead-beam hazards.
-- Collectible energy crystals, distance scoring and increasing run speed.
-- A custom low-poly courier character, rooftop structures, neon route details and a purpose-built game HUD.
-- Local best-score persistence.
-- Pause, retry and immersive portrait gameplay.
-- No network permission, account or third-party game service required.
+## Filament and Tripo pipeline
 
-## Controls
+The Android app includes matching Google Filament runtime modules (`filament-android`, `gltfio-android`, and `filament-utils-android`) and a GLB preview screen. Filament's glTF loader supports binary glTF assets and skeletal animation.
 
-| Gesture | Action |
-| --- | --- |
-| Swipe left / right | Change lanes |
-| Swipe up | Jump |
-| Swipe down | Slide |
-| Tap while running | Jump |
-| Tap pause icon | Pause / resume |
-| Tap menu or results screen | Start / retry |
+The Tripo workflow is `.github/workflows/tripo-assets.yml`. It is manual because generation can consume Tripo account credits.
 
-## Technology
+### Configure Tripo
+1. Create a Tripo API key in the Tripo developer console.
+2. In GitHub repository Settings → Secrets and variables → Actions → New repository secret, create `TRIPO_API_KEY`.
+3. Paste the key into GitHub's secret field. Never commit it or paste it into chat.
+4. Open Actions → Tripo 3D asset build → Run workflow.
+5. The workflow generates runner and environment GLB files, builds a debug APK and uploads the APK plus raw model files as artifacts.
 
-- Java 17
-- Android Gradle Plugin 9.5.3
-- Android SDK 36
-- OpenGL ES 2.0
-- Minimum Android API 23
+The workflow uses Tripo's asynchronous task API and downloads generated model URLs immediately because they expire quickly. The character step also requests humanoid rigging and walk/run/idle animation retargeting.
+
+### Expected asset layout
+
+    app/src/main/assets/models/runner.glb
+    app/src/main/assets/models/rooftop_environment.glb
+    app/src/main/assets/models/tripo_manifest.json
+
+The in-app Preview 3D Character action opens the Filament-powered GLB viewer. Once the Tripo workflow has generated the models and the assets are included in a build, the preview loads `runner.glb`.
 
 ## Build
 
-Run the Android Build Verification workflow from the GitHub Actions tab, or build locally with a compatible Android SDK and Gradle installation:
-
-```bash
-gradle --no-daemon :app:assembleDebug
-```
+    gradle --no-daemon :app:assembleDebug
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
+## Current migration boundary
+
+The Filament dependency, GLB loading/preview integration and Tripo generation pipeline are implemented. The existing endless-runner gameplay world and collision simulation still use the original renderer. Replacing all gameplay geometry and wiring the rigged character's animation states into lane/jump/slide gameplay is the next integration milestone after real Tripo assets are generated and reviewed.
+
 ## Originality
 
-This project uses its own name, application ID, icon, courier character, rooftop-skybridge setting, obstacle designs, color palette and interface. It is an original game in the broad three-lane endless-runner genre; it does not include Subway Surfers characters, logos, art, audio or other game assets.
+SKYLINE RUSH uses its own name, package ID, character brief, setting, art direction and UI. It does not bundle Subway Surfers characters, logos, audio or game assets.
