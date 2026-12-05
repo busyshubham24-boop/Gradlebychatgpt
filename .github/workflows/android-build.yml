@@ -1,6 +1,8 @@
 name: Android Build Verification
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -8,18 +10,88 @@ permissions:
 
 jobs:
   build:
+    name: Clean build and integrity pass ${{ matrix.pass }}
     runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        pass: [1, 2, 3]
+
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
         with:
           cmdline-tools-version: '15859902'
-      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Install required Android SDK packages
+        run: |
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager --list_installed
+
+      - name: Set up Gradle 9.6.0
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.6.0'
-      - name: Build and verify
-        run: gradle --no-daemon --stacktrace :app:clean :app:assembleDebug
+
+      - name: Verify toolchain
+        run: |
+          java --version
+          gradle --version
+          test -d "$ANDROID_HOME/platforms/android-36"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/aapt"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/apksigner"
+
+      - name: Validate Android manifest
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("app/src/main/AndroidManifest.xml").getroot()
+          android = "{http://schemas.android.com/apk/res/android}"
+          app = root.find("application")
+          assert app is not None, "Missing application element"
+          activity = app.find("activity")
+          assert activity is not None, "Missing launcher activity"
+          assert activity.get(android + "exported") == "true", "Launcher activity must be exported"
+          actions = {node.get(android + "name") for node in activity.findall("./intent-filter/action")}
+          categories = {node.get(android + "name") for node in activity.findall("./intent-filter/category")}
+          assert "android.intent.action.MAIN" in actions, "Missing MAIN action"
+          assert "android.intent.category.LAUNCHER" in categories, "Missing LAUNCHER category"
+          print("Android manifest structure and launcher intent are valid.")
+          PY
+
+      - name: Clean build, unit-test task, and lint
+        run: |
+          gradle --no-daemon --stacktrace \
+            :app:clean \
+            :app:assembleDebug \
+            :app:testDebugUnitTest \
+            :app:lintDebug
+
+      - name: Verify APK contents, package, and signature
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -t "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "package: name='com.example.gradlebychatgpt'"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          sha256sum "$APK"
+          ls -lh "$APK"
+
+      - name: Upload verified APK
+        if: success()
+        uses: actions/upload-artifact@v6
+        with:
+          name: app-debug-apk-pass-${{ matrix.pass }}
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
