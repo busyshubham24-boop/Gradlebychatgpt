@@ -1,26 +1,47 @@
-# Gradlebychatgpt
+# SKYLINE RUSH
 
-A minimal native Android starter app built with Java and the Android Gradle Plugin.
+**SKYLINE RUSH** is an original portrait 3D endless runner built in native Android Java with OpenGL ES 2.0. It takes place on elevated skybridges above a futuristic rooftop city.
 
-## Build and verify APKs
+## Game features
 
-Every push to `main` starts the GitHub Actions workflow in `.github/workflows/android-build.yml`.
+- Three-lane endless running with swipe lane changes.
+- Jump and slide actions with animated character poses.
+- Procedurally arranged block, jump-barrier and overhead-beam hazards.
+- Collectible energy crystals, distance scoring and increasing run speed.
+- A custom low-poly courier character, rooftop structures, neon route details and a purpose-built game HUD.
+- Local best-score persistence.
+- Pause, retry and immersive portrait gameplay.
+- No network permission, account or third-party game service required.
 
-The workflow runs three independent clean builds on fresh GitHub-hosted runners. Each pass:
-- Installs JDK 17, Android SDK platform 36, and Build Tools 36.0.0.
-- Uses Gradle 9.6.0 with Android Gradle Plugin 9.5.3.
-- Runs the debug APK build, the unit-test task, and Android lint.
-- Validates the manifest, APK ZIP structure, package ID, and APK signature.
-- Uploads a separate `app-debug-apk-pass-N` artifact.
+## Controls
 
-You can also start it manually from the repository's **Actions** tab using **Android Build Verification**.
+| Gesture | Action |
+| --- | --- |
+| Swipe left / right | Change lanes |
+| Swipe up | Jump |
+| Swipe down | Slide |
+| Tap while running | Jump |
+| Tap pause icon | Pause / resume |
+| Tap menu or results screen | Start / retry |
 
-## Local build
+## Technology
 
-Requirements: JDK 17, Android SDK platform 36, Build Tools 36.0.0, and Gradle 9.6.0.
+- Java 17
+- Android Gradle Plugin 9.5.3
+- Android SDK 36
+- OpenGL ES 2.0
+- Minimum Android API 23
+
+## Build
+
+Run the Android Build Verification workflow from the GitHub Actions tab, or build locally with a compatible Android SDK and Gradle installation:
 
 ```bash
 gradle --no-daemon :app:assembleDebug
 ```
 
-The generated debug APK is `app/build/outputs/apk/debug/app-debug.apk`.
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Originality
+
+This project uses its own name, application ID, icon, courier character, rooftop-skybridge setting, obstacle designs, color palette and interface. It is an original game in the broad three-lane endless-runner genre; it does not include Subway Surfers characters, logos, art, audio or other game assets.
