@@ -6,6 +6,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.MotionEvent;
+import android.content.Intent;
 import android.view.View;
 
 public final class GameHudView extends View {
@@ -58,10 +59,12 @@ public final class GameHudView extends View {
         drawText(c, "RUN THE ROOFTOPS. OWN THE SKY.", 26, h * 0.36f, 11, 0xFFB8D1E4, true);
 
         float cardTop = h * 0.69f;
-        roundRect(c, 20, cardTop, w - 20, cardTop + 112, 18, 0xDD102B43, 0xFF28647A);
+        roundRect(c, 20, cardTop, w - 20, cardTop + 145, 18, 0xDD102B43, 0xFF28647A);
         drawText(c, "TOUCH TO START RUNNING", 0, cardTop + 38, 16, 0xFFFFFFFF, true, w);
         drawText(c, "SWIPE  ← →  TO CHANGE LANES", 0, cardTop + 66, 10, 0xFF9CD9E4, true, w);
         drawText(c, "SWIPE UP TO JUMP  •  DOWN TO SLIDE", 0, cardTop + 87, 10, 0xFF9CD9E4, true, w);
+        roundRect(c, 48, cardTop + 101, w - 48, cardTop + 136, 11, 0xFF146D7D, 0xFF41E1E9);
+        drawText(c, "PREVIEW 3D CHARACTER", 0, cardTop + 124, 12, 0xFFFFFFFF, true, w);
 
         drawText(c, "BEST DISTANCE SCORE", 24, h - 48, 9, 0xFF82AFC6, true);
         drawText(c, String.valueOf(renderer.getBestScore()), 24, h - 23, 20, 0xFFFFD36D, true);
@@ -158,7 +161,10 @@ public final class GameHudView extends View {
                 float dy = y - downY;
                 int state = renderer.getMode();
 
-                if (state == GameRenderer.MENU || state == GameRenderer.GAME_OVER) {
+                if (state == GameRenderer.MENU && downY >= (getHeight() / density) * 0.69f + 98f
+                        && downY <= (getHeight() / density) * 0.69f + 142f) {
+                    getContext().startActivity(new Intent(getContext(), FilamentModelPreviewActivity.class));
+                } else if (state == GameRenderer.MENU || state == GameRenderer.GAME_OVER) {
                     surface.queueEvent(renderer::startGame);
                 } else if (state == GameRenderer.PAUSED) {
                     surface.queueEvent(renderer::togglePause);
